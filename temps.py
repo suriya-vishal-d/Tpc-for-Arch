@@ -15,7 +15,17 @@ def cpuread():
     print("\nAvailable governors:", read(CPUFREQ / "scaling_available_governors"))
     print("\nAvailable EPP:",read(CPUFREQ/"energy_performance_available_preferences"))
 
+def tempsread():
+    TEMPS=Path("/sys/class/hwmon")
+    for h in TEMPS.glob("hwmon*"):
+        if(read(h/"name")=="coretemp"):
+            print("Cpu temps")
+            for t in h.glob("temp*_input"):
+                print("   Temps",int(read(t))/1000,"C")
+        
+        
     
 
 if __name__ == "__main__":
+    tempsread()
     cpuread()
